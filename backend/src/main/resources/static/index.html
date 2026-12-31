@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Điều phối cứu hộ thiên tai - Khung dự án</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  html, body { height: 100%; margin: 0; font-family: system-ui, sans-serif; }
+  header { padding: 10px 16px; background: #1f3a5f; color: #fff; height: 36px; line-height: 36px; }
+  header small { opacity: .85; }
+  header a { color: #9fd0ff; }
+  #map { height: calc(100% - 56px); }
+</style>
+</head>
+<body>
+<header>
+  <strong>Hệ thống điều phối cứu hộ thiên tai</strong>
+  <small> - khung dự án, dữ liệu mẫu | <a href="/swagger-ui.html">Swagger UI</a></small>
+</header>
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  // Tâm bản đồ: khu vực TP. Đà Lạt
+  const map = L.map('map').setView([11.9404, 108.4583], 13);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  // Thử nối API: lấy điểm tập kết (hiện là dữ liệu mẫu) và vẽ lên bản đồ
+  fetch('/api/v1/assembly-points')
+    .then(r => r.json())
+    .then(points => {
+      points.forEach(p => {
+        L.marker([p.latitude, p.longitude]).addTo(map)
+          .bindPopup('<b>' + esc(p.name) + '</b><br>Sức chứa: ' + esc(p.capacity) +
+                     '<br>Trạng thái: ' + esc(p.status));
+      });
+    })
+    .catch(err => console.error('Không gọi được API', err));
+</script>
+</body>
+</html>

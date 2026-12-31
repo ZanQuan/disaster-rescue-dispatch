@@ -1,0 +1,11 @@
+# Sao chep file nay thanh application-local.properties (cung thu muc) roi sua cho dung may cua ban.
+# File application-local.properties da nam trong .gitignore, KHONG commit.
+
+spring.datasource.url=jdbc:sqlserver://localhost:1433;databaseName=rescue_dispatch;encrypt=true;trustServerCertificate=true
+spring.datasource.username=sa
+spring.datasource.password=DOI_MAT_KHAU_SQL_SERVER_CUA_BAN
+
+app.jwt.secret=DOI_THANH_CHUOI_BI_MAT_DAI_IT_NHAT_32_KY_TU
+
+# Duong dan toi file OSM cua Da Lat (xem data/README.md)
+app.graph.osm-file=../data/dalat.osm.pbf

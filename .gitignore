@@ -1,16 +1,8 @@
-# Compiled class file
+# ===== Gốc từ GitHub (Java) =====
 *.class
-
-# Log file
 *.log
-
-# BlueJ files
 *.ctxt
-
-# Mobile Tools for Java (J2ME)
 .mtj.tmp/
-
-# Package Files #
 *.jar
 *.war
 *.nar
@@ -18,7 +10,47 @@
 *.zip
 *.tar.gz
 *.rar
-
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Android cần file này để build bằng gradlew
+!**/gradle/wrapper/gradle-wrapper.jar
+
+# ===== Build =====
+target/
+build/
+.gradle/
+out/
+
+# ===== IDE =====
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+*.swp
+
+# ===== Android =====
+local.properties
+captures/
+.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# ===== Cấu hình riêng từng máy / bí mật (KHÔNG ĐƯA LÊN GITHUB) =====
+backend/src/main/resources/application-local.properties
+.env
+*.env
+
+# ===== Dữ liệu bản đồ lớn (xem data/README.md) =====
+data/*.osm
+data/*.pbf
+data/*.osm.pbf
+data/*.bz2
+
+# ===== Hệ điều hành =====
+.DS_Store
+Thumbs.db
